@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1220" />
+    <meta
+      name="description"
+      content="Group nearby customer orders into one clear delivery run. RouteLoop helps small sellers organize local deliveries and compare sample courier options."
+    />
+    <title>RouteLoop — Local delivery, better organized</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "gsap": "./node_modules/gsap/index.js",
+          "gsap/ScrollTrigger": "./node_modules/gsap/ScrollTrigger.js",
+          "gsap/Flip": "./node_modules/gsap/Flip.js",
+          "gsap/MotionPathPlugin": "./node_modules/gsap/MotionPathPlugin.js",
+          "three": "./node_modules/three/build/three.module.js"
+        }
+      }
+    </script>
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="status-strip">
+      <span class="status-light"></span> DEMO WORKSPACE
+      <span class="strip-divider">/</span> LAGOS SAMPLE ROUTES
+      <span class="strip-right">SAMPLE DATA · NO LIVE COURIERS</span>
+    </div>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="RouteLoop home"
+        ><span class="brand-mark" aria-hidden="true"
+          ><svg viewBox="0 0 32 32" fill="none">
+            <path
+              d="M5 23.5 12 8l7 16 4-9 4 8"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="5" cy="23.5" r="2" fill="currentColor" />
+            <circle cx="27" cy="23" r="2" fill="currentColor" /></svg></span
+        ><span>route<span>loop</span></span></a
+      >
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Open menu"
+      >
+        <span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#how-it-works">How it works</a
+        ><a href="#for-sellers">For sellers</a
+        ><a href="#for-couriers">For couriers</a>
+        <a class="nav-cta" href="#run-builder"
+          >Plan a delivery run <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-line"></span> LOCAL DELIVERY, BETTER ORGANIZED
+          </p>
+          <h1>
+            Turn nearby orders<br />into one
+            <span class="headline-accent">smarter</span><br />delivery run<span
+              class="headline-period"
+              >.</span
+            >
+          </h1>
+          <p class="hero-description">
+            Bring your local orders together, compare sample courier options,
+            and spend less time piecing delivery day together.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-lime" href="#run-builder"
+              >Build a sample run <span aria-hidden="true">↗</span></a
+            ><a class="hero-text-link" href="#how-it-works"
+              >See how it works <span aria-hidden="true">↓</span></a
+            >
+          </div>
+          <div class="hero-proof">
+            <span class="proof-icon">↳</span
+            ><span>Made for small sellers with big delivery days.</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="map-panel" id="hero-map">
+            <div class="map-topline">
+              <span><span class="live-dot"></span> SAMPLE ROUTE</span
+              ><span>DEMO · LAGOS, NIGERIA</span>
+            </div>
+            <div id="city-scene" class="city-scene" aria-hidden="true"></div>
+            <svg
+              class="city-map"
+              viewBox="0 0 700 470"
+              role="img"
+              aria-label="Stylized Lagos map with a sample route connecting four delivery stops"
+            >
+              <defs>
+                <pattern
+                  id="map-grid"
+                  width="70"
+                  height="70"
+                  patternUnits="userSpaceOnUse"
+                  patternTransform="rotate(-18)"
+                >
+                  <path
+                    d="M0 0H70M0 0V70"
+                    fill="none"
+                    stroke="#293447"
+                    stroke-width="1"
+                  />
+                  <path
+                    d="M18 0v70M0 43h70"
+                    fill="none"
+                    stroke="#1b2637"
+                    stroke-width="7"
+                  />
+                </pattern>
+                <linearGradient id="map-glow" x1="0" x2="1" y1="0" y2="1">
+                  <stop stop-color="#D6FF4F" stop-opacity=".2" />
+                  <stop offset="1" stop-color="#70E1E8" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <rect
+                class="city-grid-fill"
+                width="700"
+                height="470"
+                fill="url(#map-grid)"
+              />
+              <path
+                d="M-30 334c110-56 202-48 293-12 86 35 159 32 242-12 66-35 132-38 225-4v185H-30V334Z"
+                fill="#102a39"
+                opacity=".8"
+              />
+              <path
+                d="M-20 354c102-48 202-51 289-13s164 26 250-15c68-32 121-30 203-4"
+                stroke="#27495a"
+                stroke-width="2"
+                fill="none"
+              />
+              <path
+                class="city-street-lines"
+                d="M62 88 190 172 295 155 381 243 509 220 627 296"
+                stroke="#354254"
+                stroke-width="2"
+                fill="none"
+              />
+              <path
+                class="city-street-lines"
+                d="m93 409 64-91-22-99 103-48 43-108M334 460l-15-110 62-107-28-105 105-65M570 400l-53-88 38-92-31-99"
+                stroke="#354254"
+                stroke-width="2"
+                fill="none"
+              />
+              <path
+                d="M169 224c40 15 62 47 103 58 38 11 67-10 91-25 34-21 49-9 73 13 27 25 45 45 81 27 26-13 37-3 52 21"
+                fill="none"
+                stroke="#D6FF4F"
+                stroke-opacity=".14"
+                stroke-width="17"
+                stroke-linecap="round"
+              />
+              <path
+                id="hero-route"
+                d="M169 224c40 15 62 47 103 58 38 11 67-10 91-25 34-21 49-9 73 13 27 25 45 45 81 27 26-13 37-3 52 21"
+                fill="none"
+                stroke="#D6FF4F"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-dasharray="1"
+                pathLength="1"
+              />
+              <g
+                class="map-stop is-active"
+                data-hero-stop="1"
+                transform="translate(169 224)"
+              >
+                <circle r="13" />
+                <text y="4">1</text>
+              </g>
+              <g
+                class="map-stop is-active"
+                data-hero-stop="2"
+                transform="translate(272 282)"
+              >
+                <circle r="13" />
+                <text y="4">2</text>
+              </g>
+              <g
+                class="map-stop is-active"
+                data-hero-stop="3"
+                transform="translate(436 270)"
+              >
+                <circle r="13" />
+                <text y="4">3</text>
+              </g>
+              <g
+                class="map-stop"
+                data-hero-stop="4"
+                transform="translate(569 318)"
+              >
+                <circle r="13" />
+                <text y="4">4</text>
+              </g>
+              <circle class="pickup-marker" cx="105" cy="189" r="6" />
+              <path d="M105 179v-15" stroke="#70E1E8" stroke-width="1.5" />
+              <text class="map-label" x="76" y="153">PICKUP · YABA</text>
+              <text class="map-label" x="234" y="342">SURULERE</text>
+              <text class="map-label" x="448" y="213">VICTORIA ISLAND</text>
+              <circle class="map-courier" r="7">
+                <animateMotion dur="7s" repeatCount="indefinite" rotate="auto">
+                  <mpath href="#hero-route" />
+                </animateMotion>
+              </circle>
+            </svg>
+            <div class="map-coordinates">
+              <span>◇ 6.5244° N</span><span>03.3792° E</span
+              ><span class="map-scale"><i></i> 2 KM</span>
+            </div>
+            <div class="map-floating-card map-orders">
+              <span class="floating-icon">↗</span
+              ><span
+                ><strong><span data-counter="4">4</span> nearby orders</strong
+                ><small>One proposed delivery run</small></span
+              ><span class="floating-arrow">↗</span>
+            </div>
+            <div class="map-floating-card map-total">
+              <span class="total-label">SAMPLE RUN TOTAL</span
+              ><strong>₦<span data-hero-total>4,200</span></strong
+              ><small>Illustrative estimate</small>
+            </div>
+          </div>
+          <div class="hero-caption">
+            <span><span class="caption-dot"></span> RouteLoop sample map</span
+            ><span>NO LIVE LOCATION DATA</span>
+          </div>
+        </div>
+        <div class="hero-benefits">
+          <div>
+            <span class="benefit-number">01</span
+            ><span class="benefit-icon">⌘</span
+            ><span
+              ><strong>Group nearby orders</strong
+              ><small>Turn separate drop-offs into one clear run.</small></span
+            >
+          </div>
+          <div>
+            <span class="benefit-number">02</span
+            ><span class="benefit-icon">⇄</span
+            ><span
+              ><strong>Compare delivery options</strong
+              ><small>Review illustrative prices and time windows.</small></span
+            >
+          </div>
+          <div>
+            <span class="benefit-number">03</span
+            ><span class="benefit-icon">↗</span
+            ><span
+              ><strong>Share tracking updates</strong
+              ><small>Give every customer a simple progress view.</small></span
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="builder-section section-pad" id="run-builder">
+        <div class="section-heading section-reveal">
+          <div>
+            <p class="eyebrow">
+              <span class="eyebrow-line"></span> THE ROUTELOOP WORKBENCH
+            </p>
+            <h2>Separate orders.<br /><span>One organized run.</span></h2>
+          </div>
+          <p>
+            Pick the sample orders you want to send together. See them gather
+            into one delivery run, right here.
+          </p>
+        </div>
+        <div class="builder-shell section-reveal">
+          <div class="orders-pane">
+            <div class="pane-heading">
+              <div>
+                <span class="tiny-label">YOUR INCOMING ORDERS</span>
+                <h3>Ready to plan <span class="demo-pill">DEMO DATA</span></h3>
+              </div>
+              <span class="orders-counter"
+                ><strong id="selected-count">3</strong
+                ><small>selected</small></span
+              >
+            </div>
+            <div class="orders-toolbar">
+              <span><strong id="orders-total">4</strong> local orders · Lagos sample area</span>
+              <div class="orders-toolbar-actions">
+                <button class="text-button add-order-trigger" type="button" id="add-order">＋ Add order</button>
+                <button class="text-button" type="button" id="select-all">Select all</button>
+              </div>
+            </div>
+            <div class="orders-list" id="orders-list">
+              <label
+                class="order-card is-selected"
+                data-order="0"
+                data-price="1400"
+                ><input type="checkbox" class="order-checkbox" checked /><span
+                  class="check-ui"
+                  aria-hidden="true"
+                  >✓</span
+                ><span class="order-id">#RL-2048</span
+                ><span class="order-info"
+                  ><strong>Amara Okafor</strong
+                  ><small>Yaba <i>·</i> Clothing</small></span
+                ><span class="order-price">₦1,400</span
+                ><span class="order-select-label">IN RUN</span></label
+              >
+              <label
+                class="order-card is-selected"
+                data-order="1"
+                data-price="1650"
+                ><input type="checkbox" class="order-checkbox" checked /><span
+                  class="check-ui"
+                  aria-hidden="true"
+                  >✓</span
+                ><span class="order-id">#RL-2049</span
+                ><span class="order-info"
+                  ><strong>Tomi Adebayo</strong
+                  ><small>Surulere <i>·</i> Skincare</small></span
+                ><span class="order-price">₦1,650</span
+                ><span class="order-select-label">IN RUN</span></label
+              >
+              <label
+                class="order-card is-selected"
+                data-order="2"
+                data-price="1150"
+                ><input type="checkbox" class="order-checkbox" checked /><span
+                  class="check-ui"
+                  aria-hidden="true"
+                  >✓</span
+                ><span class="order-id">#RL-2050</span
+                ><span class="order-info"
+                  ><strong>Zainab Bello</strong
+                  ><small>Victoria Island <i>·</i> Accessories</small></span
+                ><span class="order-price">₦1,150</span
+                ><span class="order-select-label">IN RUN</span></label
+              >
+              <label class="order-card" data-order="3" data-price="1900"
+                ><input type="checkbox" class="order-checkbox" /><span
+                  class="check-ui"
+                  aria-hidden="true"
+                  >✓</span
+                ><span class="order-id">#RL-2051</span
+                ><span class="order-info"
+                  ><strong>Femi Williams</strong
+                  ><small>Lekki Phase 1 <i>·</i> Home goods</small></span
+                ><span class="order-price">₦1,900</span
+                ><span class="order-select-label">ADD TO RUN</span></label
+              >
+            </div>
+            <div class="orders-note">
+              <span class="info-icon">i</span> Sample orders and estimates for
+              demonstration only.
+            </div>
+            <dialog class="order-dialog" id="add-order-dialog" aria-labelledby="add-order-title">
+              <form id="add-order-form" class="order-form">
+                <div class="order-form-heading">
+                  <div>
+                    <span class="tiny-label">SAMPLE ORDER</span>
+                    <h3 id="add-order-title">Add an order</h3>
+                  </div>
+                  <button class="dialog-close" type="button" id="close-order-dialog" aria-label="Close form">×</button>
+                </div>
+                <p class="order-form-intro">Add a sample customer order and include it in this draft delivery run.</p>
+                <label class="form-field">Customer name
+                  <input name="customer" type="text" maxlength="48" placeholder="e.g. Ada Okoye" required />
+                </label>
+                <div class="form-field-row">
+                  <label class="form-field">Drop-off area
+                    <input name="area" type="text" maxlength="36" placeholder="e.g. Yaba" required />
+                  </label>
+                  <label class="form-field">Item
+                    <input name="item" type="text" maxlength="28" placeholder="e.g. Clothing" required />
+                  </label>
+                </div>
+                <label class="form-field">Sample delivery price (₦)
+                  <input name="price" type="number" min="1" max="1000000" step="1" placeholder="1500" required />
+                </label>
+                <p class="order-form-error" id="order-form-error" role="alert" hidden></p>
+                <button class="button button-lime order-submit" type="submit">Add to this run <span aria-hidden="true">↗</span></button>
+                <p class="order-form-disclaimer">Demo only. This does not create a real delivery or booking.</p>
+              </form>
+            </dialog>
+          </div>
+          <div class="run-pane">
+            <div class="run-pane-heading">
+              <div>
+                <span class="tiny-label">PROPOSED DELIVERY RUN</span>
+                <h3>Yaba <span class="route-arrow">→</span> Lagos Island</h3>
+              </div>
+              <span class="run-status"><i></i> DRAFT</span>
+            </div>
+            <div class="builder-map">
+              <svg
+                viewBox="0 0 520 254"
+                role="img"
+                aria-label="Sample route map; the active numbered stops match selected orders"
+              >
+                <defs>
+                  <pattern
+                    id="builder-grid"
+                    width="46"
+                    height="46"
+                    patternUnits="userSpaceOnUse"
+                    patternTransform="rotate(-17)"
+                  >
+                    <path
+                      d="M0 0H46M0 0V46"
+                      stroke="#253247"
+                      stroke-width="1"
+                      fill="none"
+                    />
+                    <path
+                      d="M13 0v46M0 29h46"
+                      stroke="#1a2636"
+                      stroke-width="5"
+                      fill="none"
+                    />
+                  </pattern>
+                </defs>
+                <rect width="520" height="254" fill="#111b2b" />
+                <rect width="520" height="254" fill="url(#builder-grid)" />
+                <path
+                  d="M-20 195c77-41 142-44 214-17 63 23 125 23 185-8 52-27 90-26 157-1v102H-20V195Z"
+                  fill="#102b3b"
+                />
+                <path
+                  id="builder-route"
+                  d="M92 93c46 4 53 73 129 76 52 2 82-75 135-67 31 5 51 24 83 63"
+                  fill="none"
+                  stroke="#D6FF4F"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-dasharray="1"
+                  pathLength="1"
+                />
+                <path
+                  d="M59 44 185 108l104-39 97 55 80-29M42 220l81-67-18-93M282 243l-7-74 65-77-14-55M430 219l-37-64 21-62"
+                  stroke="#354254"
+                  stroke-width="2"
+                  fill="none"
+                />
+                <g
+                  class="builder-stop is-active"
+                  data-order-stop="0"
+                  transform="translate(92 93)"
+                >
+                  <circle r="12" />
+                  <text y="4">1</text>
+                </g>
+                <g
+                  class="builder-stop is-active"
+                  data-order-stop="1"
+                  transform="translate(221 169)"
+                >
+                  <circle r="12" />
+                  <text y="4">2</text>
+                </g>
+                <g
+                  class="builder-stop is-active"
+                  data-order-stop="2"
+                  transform="translate(356 102)"
+                >
+                  <circle r="12" />
+                  <text y="4">3</text>
+                </g>
+                <g
+                  class="builder-stop"
+                  data-order-stop="3"
+                  transform="translate(439 165)"
+                >
+                  <circle r="12" />
+                  <text y="4">4</text>
+                </g>
+                <circle class="map-courier builder-courier" r="6">
+                  <animateMotion
+                    id="courier-motion"
+                    dur="2.2s"
+                    begin="indefinite"
+                    fill="freeze"
+                    rotate="auto"
+                  >
+                    <mpath href="#builder-route" />
+                  </animateMotion>
+                </circle>
+                <text class="builder-map-label" x="20" y="24">
+                  SAMPLE ROUTE · LAGOS
+                </text>
+                <text class="builder-map-label" x="345" y="232">
+                  ROUTE PREVIEW ONLY
+                </text>
+              </svg>
+              <div class="map-legend">
+                <span><i class="legend-pickup"></i> Pickup · Yaba</span
+                ><span><i class="legend-drop"></i> Selected drop-offs</span>
+              </div>
+            </div>
+            <div class="run-summary">
+              <div>
+                <span class="summary-label">ORDERS IN THIS RUN</span
+                ><strong
+                  ><span id="run-stop-count">3</span
+                  ><small>stops</small></strong
+                >
+              </div>
+              <div>
+                <span class="summary-label">ILLUSTRATIVE TOTAL</span
+                ><strong class="summary-total"
+                  >₦<span id="run-total">4,200</span></strong
+                >
+              </div>
+              <button class="run-action" type="button" id="build-run">
+                Animate sample run <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <p class="run-disclaimer" id="run-feedback" aria-live="polite">
+              Sample estimate only. No guaranteed savings or live route
+              optimization.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="courier-section section-pad" id="compare-options">
+        <div class="section-heading courier-heading section-reveal">
+          <div>
+            <p class="eyebrow">
+              <span class="eyebrow-line"></span> A QUICK SIDE-BY-SIDE
+            </p>
+            <h2>Compare the run.<br /><span>Choose your fit.</span></h2>
+          </div>
+          <p>
+            Illustrative courier options help show how a seller might compare a
+            grouped run before booking.
+          </p>
+        </div>
+        <div class="courier-panel">
+          <div class="courier-panel-top">
+            <span class="tiny-label">SAMPLE COURIER OPTIONS</span
+            ><span class="demo-pill">NOT LIVE AVAILABILITY</span>
+          </div>
+          <div class="courier-table-head">
+            <span>PROVIDER</span><span>DELIVERY WINDOW</span><span>VEHICLE</span
+            ><span>SAMPLE PRICE</span><span></span>
+          </div>
+          <div class="courier-row">
+            <div class="courier-name">
+              <span class="provider-symbol provider-lime">R</span
+              ><span
+                ><strong>RouteLoop Sample A</strong
+                ><small>Standard delivery</small></span
+              >
+            </div>
+            <span class="courier-cell">Same day<small>2–4 hours</small></span
+            ><span class="courier-cell"
+              >Motorbike<small>Up to 5 stops</small></span
+            ><strong class="courier-price" data-courier-price="0">₦4,800</strong
+            ><button
+              class="select-option"
+              type="button"
+              data-option="0"
+              aria-pressed="false"
+            >
+              Select option
+            </button>
+          </div>
+          <div class="courier-row is-recommended">
+            <div class="courier-name">
+              <span class="provider-symbol provider-cyan">R</span
+              ><span
+                ><strong>RouteLoop Sample B</strong
+                ><small>Grouped delivery</small></span
+              >
+            </div>
+            <span class="courier-cell">Same day<small>3–5 hours</small></span
+            ><span class="courier-cell"
+              >Motorbike<small>Up to 8 stops</small></span
+            ><strong class="courier-price" data-courier-price="1">₦4,200</strong
+            ><button
+              class="select-option is-selected"
+              type="button"
+              data-option="1"
+              aria-pressed="true"
+            >
+              Selected <span aria-hidden="true">✓</span>
+            </button>
+          </div>
+          <div class="courier-row">
+            <div class="courier-name">
+              <span class="provider-symbol provider-slate">R</span
+              ><span
+                ><strong>RouteLoop Sample C</strong
+                ><small>Flexible window</small></span
+              >
+            </div>
+            <span class="courier-cell">Next day<small>By 6:00 PM</small></span
+            ><span class="courier-cell"
+              >Compact car<small>Up to 12 stops</small></span
+            ><strong class="courier-price" data-courier-price="2">₦3,600</strong
+            ><button
+              class="select-option"
+              type="button"
+              data-option="2"
+              aria-pressed="false"
+            >
+              Select option
+            </button>
+          </div>
+          <div class="courier-footnote">
+            <span class="info-icon">i</span> Fictional providers and
+            illustrative prices. No courier is booked by selecting an option.
+          </div>
+        </div>
+      </section>
+
+      <section class="process-section section-pad" id="how-it-works">
+        <div class="process-intro section-reveal">
+          <p class="eyebrow">
+            <span class="eyebrow-line"></span> FROM INBOX TO OUT THE DOOR
+          </p>
+          <h2>A delivery day,<br /><span>in four clear moves.</span></h2>
+          <p>
+            No mystery dashboard. Just a more organized way to move from new
+            order to customer update.
+          </p>
+        </div>
+        <div
+          class="process-track"
+          aria-label="Four stages of the delivery process"
+        >
+          <div class="process-rail">
+            <span class="process-rail-fill"></span>
+          </div>
+          <article class="process-step is-active">
+            <span class="step-index">01</span><span class="step-icon">＋</span>
+            <h3>Add orders</h3>
+            <p>Bring local customer drop-offs into one place.</p>
+            <span class="step-status">START HERE</span>
+          </article>
+          <article class="process-step">
+            <span class="step-index">02</span><span class="step-icon">⌘</span>
+            <h3>Group nearby stops</h3>
+            <p>See selected orders as one proposed delivery run.</p>
+            <span class="step-status">SAMPLE GROUPING</span>
+          </article>
+          <article class="process-step">
+            <span class="step-index">03</span><span class="step-icon">⇄</span>
+            <h3>Compare options</h3>
+            <p>Review sample prices, service types and time windows.</p>
+            <span class="step-status">ILLUSTRATIVE</span>
+          </article>
+          <article class="process-step">
+            <span class="step-index">04</span><span class="step-icon">↗</span>
+            <h3>Share tracking</h3>
+            <p>Keep customers in the loop with a clear progress view.</p>
+            <span class="step-status">SIMULATED</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="dashboard-section section-pad" id="for-sellers">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">
+              <span class="eyebrow-line"></span> YOUR SELLER WORKBENCH
+            </p>
+            <h2>Know what’s moving.<br /><span>At a glance.</span></h2>
+          </div>
+          <p>
+            A visual preview of one seller’s demo workspace — sample figures and
+            statuses, not real business performance.
+          </p>
+        </div>
+        <div class="dashboard-window section-reveal">
+          <div class="dashboard-sidebar">
+            <a class="dashboard-brand" href="#top"
+              ><span class="brand-mark">↗</span> route<span>loop</span></a
+            ><span class="sidebar-label">WORKSPACE</span
+            ><a class="sidebar-link active" href="#for-sellers"
+              ><span>▦</span> Overview</a
+            ><a class="sidebar-link" href="#run-builder"
+              ><span>⌘</span> Orders <b>04</b></a
+            ><a class="sidebar-link" href="#compare-options"
+              ><span>⇄</span> Delivery runs</a
+            ><a class="sidebar-link" href="#tracking-preview"
+              ><span>⌁</span> Tracking</a
+            >
+            <div class="sidebar-bottom">
+              <span class="demo-avatar">S</span
+              ><span>Sample seller<small>Demo workspace</small></span
+              ><span class="sidebar-more">···</span>
+            </div>
+          </div>
+          <div class="dashboard-main">
+            <div class="dashboard-topbar">
+              <div>
+                <span class="tiny-label">SUNDAY, 13 DECEMBER 2026</span>
+                <h3>Good morning, seller <span>✳</span></h3>
+              </div>
+              <span class="dashboard-demo"><i></i> SAMPLE DATA</span>
+            </div>
+            <div class="dashboard-metrics">
+              <article>
+                <span>ORDERS TODAY <i>↗</i></span
+                ><strong>12</strong><small>Demo orders received</small>
+              </article>
+              <article>
+                <span>RUNS IN PROGRESS <i>↗</i></span
+                ><strong>03</strong><small>Sample delivery runs</small>
+              </article>
+              <article>
+                <span>READY TO PLAN <i>↗</i></span
+                ><strong>04</strong><small>Awaiting run grouping</small>
+              </article>
+            </div>
+            <div class="dashboard-table" id="tracking-preview">
+              <div class="dashboard-table-title">
+                <strong>Recent delivery activity</strong
+                ><a href="#run-builder">View sample orders ↗</a>
+              </div>
+              <div class="dash-table-header">
+                <span>ORDER</span><span>CUSTOMER</span><span>AREA</span
+                ><span>STATUS</span><span>RUN</span>
+              </div>
+              <div class="dash-table-row">
+                <span>#RL-2048</span><strong>Amara Okafor</strong
+                ><span>Yaba</span
+                ><span class="status-tag ready"><i></i> Ready to plan</span
+                ><span>—</span>
+              </div>
+              <div class="dash-table-row">
+                <span>#RL-2046</span><strong>Chidi Nwosu</strong
+                ><span>Ikeja</span
+                ><span class="status-tag moving"><i></i> Picked up</span
+                ><span>RUN-102</span>
+              </div>
+              <div class="dash-table-row">
+                <span>#RL-2041</span><strong>Bisola James</strong
+                ><span>Surulere</span
+                ><span class="status-tag delivered"><i></i> Delivered</span
+                ><span>RUN-098</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="dashboard-caption">
+          <span class="caption-dot"></span> Dashboard preview · sample order
+          statuses only
+        </p>
+      </section>
+
+      <section class="couriers-section section-pad" id="for-couriers">
+        <div class="courier-callout">
+          <div class="courier-callout-copy">
+            <p class="eyebrow">
+              <span class="eyebrow-line"></span> THE OTHER SIDE OF THE ROUTE
+            </p>
+            <h2>Good runs need<br /><span>good riders.</span></h2>
+            <p>
+              RouteLoop’s courier concept is simple: see an offered delivery
+              run, review the stop count and route area, then choose whether it
+              works for you.
+            </p>
+            <span class="demo-note"
+              ><span class="info-icon">i</span> Rider marketplace shown as a
+              concept demo. No live jobs.</span
+            >
+          </div>
+          <div class="rider-card section-reveal">
+            <div class="rider-card-head">
+              <span><i></i> SAMPLE RUN OFFER</span><span>DEMO</span>
+            </div>
+            <div class="rider-map-mini">
+              <svg viewBox="0 0 360 128" aria-hidden="true">
+                <path
+                  d="M0 98c52-23 74-6 115-27s67-29 102-8c37 22 80-27 143-39"
+                  fill="none"
+                  stroke="#27364a"
+                  stroke-width="16"
+                />
+                <path
+                  d="M0 98c52-23 74-6 115-27s67-29 102-8c37 22 80-27 143-39"
+                  fill="none"
+                  stroke="#D6FF4F"
+                  stroke-width="2.5"
+                  stroke-dasharray="6 5"
+                />
+                <circle cx="16" cy="91" r="6" fill="#70E1E8" />
+                <circle cx="104" cy="73" r="5" fill="#D6FF4F" />
+                <circle cx="218" cy="66" r="5" fill="#D6FF4F" />
+                <circle cx="341" cy="26" r="5" fill="#D6FF4F" /></svg
+              ><span class="rider-map-from">YABA</span
+              ><span class="rider-map-to">LEKKI</span>
+            </div>
+            <div class="rider-run-data">
+              <div>
+                <span>STOPS</span><strong>4 <small>drop-offs</small></strong>
+              </div>
+              <div><span>ROUTE AREA</span><strong>Yaba → Lekki</strong></div>
+              <div>
+                <span>OFFER</span><strong>₦4,200 <small>sample</small></strong>
+              </div>
+            </div>
+            <div class="rider-actions">
+              <button type="button" class="decline-job" aria-pressed="false">
+                Decline</button
+              ><button type="button" class="accept-job" aria-pressed="false">
+                Accept sample run <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <p class="rider-feedback" aria-live="polite">
+              Preview only — this does not accept a real delivery.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing-section" id="contact">
+        <div class="closing-inner">
+          <div class="closing-orbit" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <p class="eyebrow">
+            <span class="eyebrow-line"></span> LESS COORDINATING. MORE
+            DELIVERING.
+          </p>
+          <h2>Make delivery day<br /><span>easier to manage.</span></h2>
+          <p>
+            Start with the sample orders. See how separate drop-offs can come
+            together in one clear run.
+          </p>
+          <a class="button button-lime" href="#run-builder"
+            >Build a sample run <span aria-hidden="true">↗</span></a
+          ><span class="closing-disclaimer"
+            >Demo only · Sample prices, routes and providers · No live
+            booking</span
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <a class="wordmark" href="#top"
+        ><span class="brand-mark" aria-hidden="true">↗</span
+        ><span>route<span>loop</span></span></a
+      ><span class="footer-tagline"
+        >A clearer route for every delivery day.</span
+      >
+      <nav aria-label="Footer navigation">
+        <a href="#how-it-works">How it works</a
+        ><a href="#for-sellers">For sellers</a
+        ><a href="#for-couriers">For couriers</a><a href="#contact">Contact</a>
+      </nav>
+      <span class="footer-copyright"
+        >© <span id="year"></span> RouteLoop · Concept demo</span
+      >
+    </footer>
+  </body>
+</html>
